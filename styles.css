@@ -1,0 +1,157 @@
+:root{
+  --bg: #f7fbf6;
+  --card: #ffffff;
+  --accent: #2f9e44;
+  --muted: #6b7280;
+  --max-width: 1100px;
+  --radius: 10px;
+  --shadow: 0 6px 18px rgba(12,12,12,0.06);
+  --gap: 16px;
+  font-family: "Inter", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+  color-scheme: light;
+}
+
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:#0f172a;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.45;
+  font-size:16px;
+}
+
+/* container */
+.container{
+  width:calc(100% - 32px);
+  max-width:var(--max-width);
+  margin:0 auto;
+  padding:32px 16px;
+}
+
+/* Header */
+.site-header{
+  background:#ffffff;
+  border-bottom:1px solid #e6eef0;
+  position:sticky;
+  top:0;
+  z-index:50;
+}
+.header-inner{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:var(--gap);
+}
+.brand{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.logo{width:48px;height:48px;border-radius:8px;object-fit:cover}
+.brand h1{font-size:1.25rem;margin:0}
+
+/* Nav */
+.main-nav{display:flex;align-items:center}
+.nav-list{list-style:none;margin:0;padding:0;display:flex;gap:12px}
+.nav-list a{text-decoration:none;color:inherit;padding:8px;border-radius:8px}
+.nav-list a:hover{background:#f0f8f7}
+
+/* small screens nav toggle */
+.nav-toggle{display:none;background:none;border:1px solid transparent;padding:8px;border-radius:8px}
+@media (max-width:720px){
+  .nav-list{display:none;flex-direction:column;background:#fff;position:absolute;right:16px;top:64px;box-shadow:var(--shadow);padding:12px;border-radius:8px}
+  .nav-toggle{display:inline-block}
+}
+
+/* Hero */
+.hero{
+  background-image: url('https://thumbs.dreamstime.com/b/dos-logotipos-de-las-plantas-de-las-hojas-de-la-salud-y-del-jardinero-96627268.jpg');
+  background-size: 100% 300px;
+  background-position: center;
+  padding:10px 0;
+  margin-bottom:8px;
+}
+.hero-inner{display:flex;align-items:center;justify-content:space-between;gap:24px}
+.hero-text h2{margin:0 0 8px;font-size:1.8rem}
+.hero-text p{margin:0;color:var(--muted)}
+.hero-action .btn{min-width:150px}
+@media (max-width:900px){
+  .hero-inner{flex-direction:column;align-items:flex-start}
+}
+
+/* Controls */
+.controls{display:flex;gap:16px;align-items:center;justify-content:space-between;margin-bottom:18px}
+.search input{padding:10px 12px;border-radius:8px;border:1px solid #e6eef0;min-width:220px}
+.filters{display:flex;gap:8px}
+.filter-btn{padding:8px 12px;border-radius:999px;border:1px solid transparent;background:transparent;cursor:pointer}
+.filter-btn.active{background:var(--accent);color:#fff;border-color:rgba(0,0,0,0.05)}
+
+/* Grid */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.card{
+  background:var(--card);
+  border-radius:var(--radius);
+  padding:14px;
+  box-shadow:var(--shadow);
+  display:flex;
+  flex-direction:column;
+  gap:12px;
+}
+.card img{width:100%;height:160px;object-fit:cover;border-radius:8px}
+.card h4{margin:0;font-size:1.05rem}
+.card .muted{color:var(--muted);font-size:0.95rem}
+.card .price{font-weight:700;color:var(--accent)}
+.card .actions{display:flex;gap:8px;justify-content:space-between;align-items:center}
+
+/* Buttons */
+.btn{
+  padding:10px 12px;border-radius:8px;border:1px solid transparent;background:#fff;cursor:pointer
+}
+.btn.primary{background:var(--accent);color:#fff;border:none}
+
+/* About & Contact */
+.about ul{margin-top:12px}
+.contact-form{max-width:640px}
+.form-row{display:flex;flex-direction:column;margin-bottom:12px}
+.form-row label{font-size:0.9rem;margin-bottom:6px}
+.form-row input,.form-row textarea{padding:10px;border-radius:8px;border:1px solid #e6eef0;background:#fff}
+.feedback{color:var(--accent);font-weight:600;margin-top:8px}
+
+/* Footer */
+.site-footer{padding:20px 0;background:#fff;border-top:1px solid #e6eef0;margin-top:28px}
+.footer-inner{display:flex;justify-content:space-between;gap:12px;align-items:center}
+.small{color:var(--muted);font-size:0.9rem}
+
+/* Modal */
+.modal{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(8,10,15,0.45);padding:20px}
+.modal[aria-hidden="false"]{display:flex}
+.modal-content{background:#fff;border-radius:12px;max-width:900px;width:100%;box-shadow:var(--shadow);overflow:hidden}
+.modal-body{display:flex;gap:20px;padding:18px}
+.modal-image{width:48%;height:320px;object-fit:cover;border-radius:8px}
+.modal-info{padding:10px}
+.modal-close{position:absolute;right:20px;top:20px;background:none;border:none;font-size:20px;cursor:pointer}
+
+/* Responsive */
+@media (max-width:1000px){
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .modal-image{width:50%}
+}
+@media (max-width:720px){
+  .grid{grid-template-columns:1fr}
+  .hero-text h2{font-size:1.4rem}
+  .modal-body{flex-direction:column}
+  .modal-image{width:100%;height:260px}
+  .header-inner{align-items:center}
+  .footer-inner{flex-direction:column;align-items:flex-start}
+}
+
+/* Utility */
+.visually-hidden{position:absolute!important;height:1px;width:1px;overflow:hidden;clip:rect(1px,1px,1px,1px);white-space:nowrap}
+.muted{color:var(--muted)}
